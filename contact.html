@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contact · Everwild Moss Atelier</title>
+  <!-- 100% handcrafted, no templates, no wordpress, no ghost -->
+  <meta name="description" content="Reach out to the Atelier. We reply with the same patience we give our moss gardens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f6f2eb;
+      color: #1e2b2b;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    :root {
+      --moss: #3b5e3e;
+      --moss-light: #a6c0a6;
+      --moss-pale: #dce8d6;
+      --earth: #7a5d4b;
+      --lichen: #c7b5a2;
+      --cream: #f4efe8;
+      --ink: #1e2b2b;
+      --gold: #b8946b;
+    }
+
+    h1, h2, h3, h4, .logo, .nav-link, .card-title, .footer-head {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      color: var(--moss);
+      text-decoration: none;
+      display: inline-block;
+      border-bottom: 2px solid var(--moss-light);
+      padding-bottom: 0.2rem;
+    }
+
+    .logo span {
+      font-weight: 400;
+      color: var(--earth);
+    }
+
+    /* Navigation */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(59, 94, 62, 0.15);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding: 0.2rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--moss);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* CONTACT PAGE SPECIFIC */
+    .contact-hero {
+      padding: 3rem 0 2rem;
+    }
+
+    .contact-hero h1 {
+      font-size: 3.8rem;
+      color: var(--moss);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      border-left: 6px solid var(--gold);
+      padding-left: 2rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      margin: 2.5rem 0 5rem;
+    }
+
+    .contact-info {
+      background: var(--cream);
+      border-radius: 48px 8px 48px 8px;
+      padding: 2.5rem 2.8rem;
+      box-shadow: 0 8px 24px rgba(30, 43, 43, 0.04);
+    }
+
+    .contact-info h2 {
+      font-size: 2rem;
+      color: var(--earth);
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--moss-light);
+      padding-bottom: 0.5rem;
+    }
+
+    .contact-info p {
+      margin: 1.2rem 0;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .contact-info .detail {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.8rem 0;
+      font-size: 1rem;
+      border-bottom: 1px dotted rgba(122, 93, 75, 0.15);
+      padding: 0.6rem 0;
+    }
+
+    .contact-info .detail strong {
+      font-weight: 600;
+      color: var(--moss);
+      min-width: 80px;
+    }
+
+    .contact-form {
+      background: white;
+      border-radius: 16px 64px 16px 64px;
+      padding: 2.5rem 2.8rem;
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.04);
+      border: 1px solid #ece7df;
+    }
+
+    .contact-form h2 {
+      font-size: 2rem;
+      color: var(--moss);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--earth);
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #d6cec2;
+      border-radius: 24px 4px 24px 4px;
+      background: #fcfaf7;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--moss);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(59, 94, 62, 0.08);
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      background: var(--moss);
+      color: white;
+      border: none;
+      padding: 0.8rem 2.8rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.2s;
+      border: 1px solid var(--moss);
+    }
+
+    .btn-submit:hover {
+      background: #2d4a30;
+      border-color: #2d4a30;
+    }
+
+    .form-note {
+      font-size: 0.85rem;
+      color: var(--lichen);
+      margin-top: 0.5rem;
+    }
+
+    /* ---- footer (same as main) ---- */
+    .atelier-footer {
+      margin-top: 4rem;
+      border-top: 2px solid var(--moss-light);
+      padding: 3rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      background: transparent;
+    }
+
+    .footer-col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      color: var(--moss);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--earth);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px dotted transparent;
+      transition: 0.1s;
+    }
+    .footer-col a:hover { border-color: var(--gold); color: var(--ink); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--lichen);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--earth);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--moss);
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--moss);
+      cursor: default;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .atelier-footer { grid-template-columns: 1fr 1fr; }
+      .contact-hero h1 { font-size: 2.8rem; }
+    }
+
+    @media (max-width: 550px) {
+      .nav-bar { flex-direction: column; align-items: start; gap: 1rem; }
+      .atelier-footer { grid-template-columns: 1fr; }
+      .contact-form { padding: 1.8rem; }
+      .contact-info { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (same as main) -->
+  <header class="nav-bar">
+    <a href="#" class="logo">Everwild <span>Moss Atelier</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link" style="border-bottom: 2px solid var(--gold);">Contact</a></li>
+      <li><a href="terms.html" class="nav-link">Terms</a></li>
+      <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+      <li><a href="cookies.html" class="nav-link">Cookies</a></li>
+      <li><a href="categories.html" class="nav-link">Categories</a></li>
+      <li><a href="disclamier.html" class="nav-link">Disclaimer</a></li>
+    </ul>
+  </header>
+
+  <!-- contact hero -->
+  <section class="contact-hero">
+    <h1>Correspondence<br>with the Atelier</h1>
+  </section>
+
+  <!-- contact grid: info + form -->
+  <div class="contact-grid">
+    <!-- left: address, social, etc -->
+    <div class="contact-info">
+      <h2>✧  find us</h2>
+      <p>We are rooted in the shade of old oaks, but our letters travel far. Reach out for consultations, speaking engagements, or just to share a garden story.</p>
+
+      <div class="detail"><strong>📍 Atelier</strong> <span>12 Moss Lane, Everwild, EW 3W7</span></div>
+      <div class="detail"><strong>📮 Mail</strong> <span>hello@everwildmoss.com</span></div>
+      <div class="detail"><strong>📞 Phone</strong> <span>+44 20 7946 0138</span></div>
+      <div class="detail"><strong>🕊️ Social</strong> <span>@everwild_moss (on all platforms)</span></div>
+
+      <div style="margin-top: 2rem; padding-top: 1rem; border-top: 2px solid var(--moss-light);">
+        <p style="font-style: italic; color: var(--earth);">“We reply with the same patience we give our moss gardens. Expect a response within two sunrises.”</p>
+        <div style="margin-top: 1rem;"><span class="btn-ghost">→  slow correspondence</span></div>
+      </div>
+    </div>
+
+    <!-- right: contact form -->
+    <div class="contact-form">
+      <h2>Send a spore</h2>
+      <form action="#" method="POST">
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Hazel Greenwood" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="general">General inquiry</option>
+            <option value="consultation">Consultation / design</option>
+            <option value="workshop">Workshop or event</option>
+            <option value="press">Press / media</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about your garden, your question, or your mossy dream..." required></textarea>
+        </div>
+        <div class="form-group" style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
+          <button type="submit" class="btn-submit">Send</button>
+          <span class="form-note">✧  we cherish every message</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- footer (same as main, with all links) -->
+  <footer class="atelier-footer">
+    <div class="footer-col">
+      <h4>Everwild Moss Atelier</h4>
+      <p style="font-size:0.9rem; color:var(--earth); max-width:30ch;">A sanctuary for the thoughtful gardener. Cultivating depth over colour, and wisdom over trends.</p>
+      <div style="margin-top:1rem;"><span class="btn-ghost">→ Atelier chronicle</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Resources</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="#">About</a><a href="#">Authors</a><a href="#">FAQ</a><a href="#">Sitemap</a>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie</a><a href="#">Disclaimer</a><a href="#">Editorial</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Everwild Moss Atelier · handcrafted in the shade</span>
+      <span>✧  slow design, deep content</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

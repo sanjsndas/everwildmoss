@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Terms of Service · Everwild Moss Atelier</title>
+  <meta name="description" content="Terms of Service for Everwild Moss Atelier – the legal foundation for our slow gardening community.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f6f2eb;
+      color: #1e2b2b;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    :root {
+      --moss: #3b5e3e;
+      --moss-light: #a6c0a6;
+      --moss-pale: #dce8d6;
+      --earth: #7a5d4b;
+      --lichen: #c7b5a2;
+      --cream: #f4efe8;
+      --ink: #1e2b2b;
+      --gold: #b8946b;
+    }
+
+    h1, h2, h3, h4, .logo, .nav-link, .card-title, .footer-head {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      color: var(--moss);
+      text-decoration: none;
+      display: inline-block;
+      border-bottom: 2px solid var(--moss-light);
+      padding-bottom: 0.2rem;
+    }
+
+    .logo span {
+      font-weight: 400;
+      color: var(--earth);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(59, 94, 62, 0.15);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding: 0.2rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--moss);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-link.active {
+      color: var(--moss);
+      font-weight: 600;
+    }
+
+    /* terms hero */
+    .terms-hero {
+      padding: 4rem 0 2rem;
+      border-bottom: 1px solid var(--moss-light);
+      margin-bottom: 3rem;
+    }
+
+    .terms-hero h1 {
+      font-size: 4.5rem;
+      line-height: 1.0;
+      color: var(--moss);
+      border-left: 8px solid var(--gold);
+      padding-left: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .terms-hero p {
+      font-size: 1.2rem;
+      color: var(--earth);
+      max-width: 50ch;
+      margin-top: 1.2rem;
+      padding-left: 2rem;
+    }
+
+    /* terms content — legal but warm */
+    .terms-content {
+      background: white;
+      border-radius: 40px 8px 40px 8px;
+      padding: 3.5rem 4rem;
+      margin: 3rem 0 4rem;
+      border: 1px solid #ece7df;
+      box-shadow: 0 12px 32px -12px rgba(0,0,0,0.02);
+    }
+
+    .terms-content h2 {
+      font-size: 2.2rem;
+      color: var(--moss);
+      margin-top: 2.5rem;
+      margin-bottom: 0.8rem;
+      border-left: 6px solid var(--gold);
+      padding-left: 1.4rem;
+    }
+
+    .terms-content h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .terms-content h3 {
+      font-size: 1.4rem;
+      margin-top: 1.8rem;
+      color: var(--earth);
+      font-weight: 400;
+    }
+
+    .terms-content p {
+      margin-bottom: 1rem;
+      font-size: 1.02rem;
+      max-width: 75ch;
+    }
+
+    .terms-content ul, .terms-content ol {
+      padding-left: 2rem;
+      margin: 1rem 0 1.8rem;
+    }
+
+    .terms-content li {
+      margin: 0.5rem 0;
+      font-size: 1.02rem;
+    }
+
+    .terms-content blockquote {
+      background: var(--cream);
+      border-radius: 48px 8px 48px 8px;
+      padding: 1.8rem 2.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+      font-size: 1.1rem;
+      border-left: 8px solid var(--moss);
+    }
+
+    .terms-content .highlight {
+      background: var(--moss-pale);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-weight: 400;
+      color: var(--moss);
+    }
+
+    .terms-content .update-date {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed var(--moss-light);
+      font-size: 0.9rem;
+      color: var(--lichen);
+      letter-spacing: 0.02em;
+    }
+
+    /* footer */
+    .atelier-footer {
+      margin-top: 4rem;
+      border-top: 2px solid var(--moss-light);
+      padding: 3rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      background: transparent;
+    }
+
+    .footer-col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      color: var(--moss);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--earth);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px dotted transparent;
+      transition: 0.1s;
+    }
+    .footer-col a:hover { border-color: var(--gold); color: var(--ink); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--lichen);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--earth);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--moss);
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--moss);
+      cursor: default;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 900px) {
+      .terms-content { padding: 2rem; }
+      .atelier-footer { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 550px) {
+      .nav-bar { flex-direction: column; align-items: start; gap: 1rem; }
+      .atelier-footer { grid-template-columns: 1fr; }
+      .terms-hero h1 { font-size: 3rem; padding-left: 1rem; }
+      .terms-hero p { padding-left: 1rem; }
+      .terms-content { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <header class="nav-bar">
+    <a href="index.html" class="logo">Everwild <span>Moss Atelier</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="terms.html" class="nav-link active">Terms Of Privacy</a></li>
+      <li><a href="privacy.html" class="nav-link">Privacy Policy</a></li>
+      <li><a href="cookies.html" class="nav-link">Cookies Policy</a></li>
+      <li><a href="categories.html" class="nav-link">Categories</a></li>
+      <li><a href="disclamier.html" class="nav-link">Disclaimer</a></li>
+    </ul>
+  </header>
+
+  <!-- terms hero -->
+  <section class="terms-hero">
+    <h1>Terms of Service</h1>
+    <p>Our contract with the moss-minded — a gentle, transparent agreement for the Everwild community.</p>
+  </section>
+
+  <!-- terms content -->
+  <article class="terms-content">
+    <h2>1. Acceptance of Terms</h2>
+    <p>By accessing or using the Everwild Moss Atelier website, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any part of these terms, you are kindly asked to refrain from using our site. We reserve the right to update these terms at any time; continued use constitutes acceptance of the changes.</p>
+
+    <h2>2. Use License</h2>
+    <p>We grant you a limited, non-exclusive, non-transferable license to access and view the content on this site for personal, non-commercial use. You may not:</p>
+    <ul>
+      <li>Republish, distribute, or sell any content without prior written consent;</li>
+      <li>Use our content for commercial purposes without proper attribution and permission;</li>
+      <li>Modify, translate, or create derivative works from our material;</li>
+      <li>Use any automated system to scrape or collect data from the site.</li>
+    </ul>
+    <p>All content — including text, images, illustrations, and design — is protected by copyright and belongs to Everwild Moss Atelier or our contributors.</p>
+
+    <h2>3. User Contributions & Community Guidelines</h2>
+    <p>We welcome comments, questions, and shared stories. By posting on our site, you grant us a non-exclusive, royalty-free, perpetual license to use, modify, and display your contribution in connection with the Atelier.</p>
+    <blockquote>
+      “We believe in generous exchange. But we also believe in kindness, accuracy, and respect for the living world. Please keep your contributions thoughtful and constructive.”
+    </blockquote>
+    <p>You are solely responsible for any content you post. We reserve the right to remove any content that is abusive, misleading, or violates the rights of others.</p>
+
+    <h2>4. Disclaimers & Limitations</h2>
+    <p>Our content is for informational and inspirational purposes only. While we strive for accuracy, we make no warranties about the completeness, reliability, or suitability of the information. Gardening involves risk; always consult local experts and follow safety guidelines.</p>
+    <p>Everwild Moss Atelier is not liable for any losses or damages arising from your use of the site or reliance on our content. Your use is at your own risk.</p>
+
+    <h2>5. External Links</h2>
+    <p>We may link to third-party sites for your convenience. We do not endorse or assume responsibility for any content, products, or services offered by these external sites. You access them at your own discretion.</p>
+
+    <h2>6. Indemnification</h2>
+    <p>You agree to indemnify and hold Everwild Moss Atelier harmless from any claims, damages, or expenses arising from your use of the site, your violation of these terms, or your infringement of any intellectual property rights.</p>
+
+    <h2>7. Termination</h2>
+    <p>We reserve the right to terminate your access to the site at any time, without notice, for any reason, including violation of these terms. You may also discontinue use at any time.</p>
+
+    <h2>8. Governing Law</h2>
+    <p>These terms are governed by the laws of the land where the Atelier is rooted (we are based in Kyoto, Japan), without regard to conflict of law principles. Any disputes will be resolved through amicable conversation — we prefer dialogue over litigation.</p>
+
+    <h2>9. Changes to These Terms</h2>
+    <p>We may revise these Terms of Service from time to time. The most current version will always be posted on this page. We encourage you to review it periodically. Changes are effective immediately upon posting.</p>
+
+    <div class="update-date">
+      <span class="highlight">✧</span> Last updated: 13 July 2026 · This version is written in good faith and with a gentle hand.
+    </div>
+  </article>
+
+  <!-- footer -->
+  <footer class="atelier-footer">
+    <div class="footer-col">
+      <h4>Everwild Moss Atelier</h4>
+      <p style="font-size:0.9rem; color:var(--earth); max-width:30ch;">A sanctuary for the thoughtful gardener. Cultivating depth over colour, and wisdom over trends.</p>
+      <div style="margin-top:1rem;"><span class="btn-ghost">→ Atelier chronicle</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Resources</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="about.html">About</a><a href="#">Authors</a><a href="#">FAQ</a><a href="#">Sitemap</a>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <a href="#">Privacy</a><a href="terms.html">Terms</a><a href="#">Cookie</a><a href="#">Disclaimer</a><a href="#">Editorial</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Everwild Moss Atelier · handcrafted in the shade</span>
+      <span>✧  slow design, deep content</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

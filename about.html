@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>About · Everwild Moss Atelier</title>
+  <meta name="description" content="The story behind Everwild Moss Atelier – a sanctuary for slow gardeners, botanical thinkers, and lovers of moss.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f6f2eb;
+      color: #1e2b2b;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    :root {
+      --moss: #3b5e3e;
+      --moss-light: #a6c0a6;
+      --moss-pale: #dce8d6;
+      --earth: #7a5d4b;
+      --lichen: #c7b5a2;
+      --cream: #f4efe8;
+      --ink: #1e2b2b;
+      --gold: #b8946b;
+    }
+
+    h1, h2, h3, h4, .logo, .nav-link, .card-title, .footer-head {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      color: var(--moss);
+      text-decoration: none;
+      display: inline-block;
+      border-bottom: 2px solid var(--moss-light);
+      padding-bottom: 0.2rem;
+    }
+
+    .logo span {
+      font-weight: 400;
+      color: var(--earth);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(59, 94, 62, 0.15);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding: 0.2rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--moss);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* about page hero — atelier manifesto */
+    .about-manifesto {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      padding: 4rem 0 5rem;
+      align-items: center;
+    }
+
+    .about-manifesto h1 {
+      font-size: 4rem;
+      line-height: 1.0;
+      color: var(--moss);
+      border-left: 8px solid var(--gold);
+      padding-left: 2rem;
+    }
+
+    .about-manifesto .sub {
+      font-size: 1.3rem;
+      color: var(--earth);
+      max-width: 40ch;
+      margin-top: 1.2rem;
+    }
+
+    .manifesto-img {
+      border-radius: 120px 12px 120px 12px;
+      background: var(--moss-pale);
+      padding: 2rem;
+      box-shadow: 0 16px 40px -16px rgba(30,43,43,0.08);
+    }
+
+    .manifesto-img svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 80px 8px 80px 8px;
+    }
+
+    /* story grid — unique cards */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin: 4rem 0 5rem;
+    }
+
+    .story-card {
+      background: white;
+      border-radius: 64px 8px 64px 8px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.04);
+      border: 1px solid #f0ebe3;
+      transition: transform 0.2s ease;
+    }
+
+    .story-card:nth-child(2) {
+      background: var(--cream);
+      border-radius: 8px 64px 8px 64px;
+      border-color: var(--moss-light);
+    }
+
+    .story-card:nth-child(3) {
+      background: #fcf9f5;
+      border-radius: 40px 4px 40px 4px;
+    }
+
+    .story-card h3 {
+      font-size: 2rem;
+      color: var(--moss);
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .story-card p {
+      color: #2a3b3b;
+      font-size: 0.95rem;
+      margin-top: 0.8rem;
+    }
+
+    .story-card .small-meta {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--lichen);
+    }
+
+    /* long-form about essay */
+    .about-essay {
+      background: white;
+      border-radius: 24px 64px 24px 64px;
+      padding: 3.5rem 4rem;
+      margin: 4rem 0;
+      border: 1px solid #ece7df;
+    }
+
+    .about-essay h2 {
+      font-size: 2.8rem;
+      color: var(--moss);
+      margin-bottom: 1rem;
+      border-left: 6px solid var(--gold);
+      padding-left: 1.8rem;
+    }
+
+    .about-essay h3 {
+      font-size: 1.6rem;
+      margin-top: 2.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--earth);
+      font-weight: 400;
+    }
+
+    .about-essay p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      max-width: 70ch;
+    }
+
+    .about-essay blockquote {
+      background: var(--cream);
+      border-radius: 48px 8px 48px 8px;
+      padding: 2rem 2.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+      font-size: 1.2rem;
+      border-left: 8px solid var(--moss);
+    }
+
+    .about-essay ul {
+      padding-left: 2rem;
+      margin: 1rem 0 1.8rem;
+    }
+
+    .about-essay li {
+      margin: 0.4rem 0;
+    }
+
+    .signature {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.8rem;
+      color: var(--moss);
+      margin-top: 2rem;
+      border-top: 2px dashed var(--moss-light);
+      padding-top: 1.5rem;
+    }
+
+    /* team mini grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0 2rem;
+    }
+
+    .team-item {
+      background: var(--cream);
+      border-radius: 80px 8px 80px 8px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      border: 1px solid var(--moss-light);
+    }
+
+    .team-item h4 {
+      font-size: 1.4rem;
+      color: var(--moss);
+    }
+
+    .team-item .role {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--earth);
+    }
+
+    /* footer */
+    .atelier-footer {
+      margin-top: 6rem;
+      border-top: 2px solid var(--moss-light);
+      padding: 3rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      background: transparent;
+    }
+
+    .footer-col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      color: var(--moss);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--earth);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px dotted transparent;
+      transition: 0.1s;
+    }
+    .footer-col a:hover { border-color: var(--gold); color: var(--ink); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--lichen);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--earth);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--moss);
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--moss);
+      cursor: default;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 900px) {
+      .about-manifesto { grid-template-columns: 1fr; gap: 2rem; }
+      .story-grid { grid-template-columns: 1fr 1fr; }
+      .atelier-footer { grid-template-columns: 1fr 1fr; }
+      .about-essay { padding: 2rem; }
+    }
+
+    @media (max-width: 550px) {
+      .nav-bar { flex-direction: column; align-items: start; gap: 1rem; }
+      .story-grid { grid-template-columns: 1fr; }
+      .atelier-footer { grid-template-columns: 1fr; }
+      .about-manifesto h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation – same as homepage -->
+  <header class="nav-bar">
+    <a href="index.html" class="logo">Everwild <span>Moss Atelier</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link" style="color:var(--moss); font-weight:600;">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="terms.html" class="nav-link">Terms Of Privacy</a></li>
+      <li><a href="privacy.html" class="nav-link">Privacy Policy</a></li>
+      <li><a href="cookies.html" class="nav-link">Cookies Policy</a></li>
+      <li><a href="categories.html" class="nav-link">Categories</a></li>
+      <li><a href="disclamier.html" class="nav-link">Disclaimer</a></li>
+    </ul>
+  </header>
+
+  <!-- About manifesto : handcrafted story -->
+  <section class="about-manifesto">
+    <div>
+      <h1>The Atelier<br>of slow moss</h1>
+      <p class="sub">We are gardeners, writers, and ecologists who believe that the smallest plants hold the deepest wisdom.</p>
+      <div style="margin-top:2rem; display:flex; gap:1.5rem; flex-wrap:wrap;">
+        <span style="background:var(--moss-pale); padding:0.3rem 1.5rem; border-radius:60px; font-size:0.8rem;">est. 2018</span>
+        <span style="background:var(--cream); padding:0.3rem 1.5rem; border-radius:60px; font-size:0.8rem;">✧ 4 seasons of growth</span>
+      </div>
+    </div>
+    <div class="manifesto-img">
+      <!-- 1st image: abstract moss landscape (inline SVG) -->
+      <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block; border-radius:80px 8px 80px 8px;">
+        <rect width="400" height="200" fill="#dce8d6" rx="20" />
+        <circle cx="80" cy="80" r="50" fill="#3b5e3e" opacity="0.3" />
+        <circle cx="280" cy="120" r="40" fill="#a6c0a6" opacity="0.5" />
+        <circle cx="180" cy="40" r="30" fill="#b8946b" opacity="0.2" />
+        <path d="M0 160 Q 100 120, 200 160 T 400 140 L 400 200 L 0 200 Z" fill="#7a5d4b" opacity="0.2" />
+        <text x="30" y="40" font-family="Instrument Serif, serif" font-size="22" fill="#3b5e3e" opacity="0.6">moss & memory</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- three pillars : story grid -->
+  <section class="story-grid">
+    <div class="story-card">
+      <h3>Origin</h3>
+      <p>Born from a shared love for the overlooked — moss, lichen, and the quiet edges of the garden. We began as a collective of three botanists and one ceramicist.</p>
+      <div class="small-meta">✧ 2018 · Kyoto</div>
+    </div>
+    <div class="story-card">
+      <h3>Philosophy</h3>
+      <p>We practice <em>slow gardening</em>: observation over intervention, texture over colour, and resilience over perfection. Every plant has a story.</p>
+      <div class="small-meta">✧ wabi-sabi approach</div>
+    </div>
+    <div class="story-card">
+      <h3>Community</h3>
+      <p>Our readers are gardeners, thinkers, and stewards. We host workshops, publish field guides, and cultivate a global network of moss enthusiasts.</p>
+      <div class="small-meta">✧ 12k+ subscribers</div>
+    </div>
+  </section>
+
+  <!-- long-form about essay (like a manifesto) -->
+  <article class="about-essay">
+    <h2>Why moss? Why now?</h2>
+    <p>In an era of fast gardening — instant lawns, chemical fixes, and disposable perennials — we choose the opposite. Moss teaches us patience. It grows in its own time, in its own way, and asks for nothing but clean air and a gentle hand.</p>
+    <p>Everwild Moss Atelier began as a journal. A place to document the subtle shifts of a single square metre of forest floor. Over the years, that journal became a library, and that library became a sanctuary. Today, we are a small team of writers, ecologists, and artists who share a common creed: <strong>cultivate depth, not colour.</strong></p>
+
+    <blockquote>
+      “Moss is not a plant you master; it is a relationship you enter. It will show you its rhythm if you stay still long enough.” — <em>H. Mori, founding curator</em>
+    </blockquote>
+
+    <h3>Our approach to gardening</h3>
+    <p>We reject the idea that a garden is a collection of objects. For us, it is a living composition — a score of light, moisture, and time. We work with native species, heirloom varieties, and the wild volunteers that appear between cracks. We celebrate the accidental, the asymmetrical, the imperfect.</p>
+    <ul>
+      <li><strong>Soil first:</strong> We start with the underground. Compost, fungi, and microbial life are our foundation.</li>
+      <li><strong>Water wisdom:</strong> We harvest rain, reuse greywater, and mimic natural hydrology.</li>
+      <li><strong>Perennial thinking:</strong> We plant for decades, not seasons. Trees, shrubs, and groundcovers that outlive us.</li>
+    </ul>
+
+    <h3>Meet the team</h3>
+    <div class="team-grid">
+      <div class="team-item"><h4>Haru Mori</h4><div class="role">Moss curator</div></div>
+      <div class="team-item"><h4>Elara Finch</h4><div class="role">Soil ecologist</div></div>
+      <div class="team-item"><h4>Samuel Grey</h4><div class="role">Botanical writer</div></div>
+      <div class="team-item"><h4>Yuki Tanaka</h4><div class="role">Ceramicist & designer</div></div>
+    </div>
+
+    <h3>What we offer</h3>
+    <p>Through our blog, workshops, and field guides, we share the art of slow cultivation. We publish long-form essays, seasonal almanacs, and deep dives into specific genera — always with a focus on observation and respect.</p>
+    <p>We also host a private membership community — the <em>Moss Atelier Circle</em> — where we exchange cuttings, share field notes, and support each other’s projects. It is a space for questions, not answers; for curiosity, not certainty.</p>
+
+    <div class="signature">— Everwild Moss Atelier, 2026</div>
+  </article>
+
+  <!-- footer (same as homepage, but with about page context) -->
+  <footer class="atelier-footer">
+    <div class="footer-col">
+      <h4>Everwild Moss Atelier</h4>
+      <p style="font-size:0.9rem; color:var(--earth); max-width:30ch;">A sanctuary for the thoughtful gardener. Cultivating depth over colour, and wisdom over trends.</p>
+      <div style="margin-top:1rem;"><span class="btn-ghost">→ Atelier chronicle</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Resources</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="about.html">About</a><a href="#">Authors</a><a href="#">FAQ</a><a href="#">Sitemap</a>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie</a><a href="#">Disclaimer</a><a href="#">Editorial</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Everwild Moss Atelier · handcrafted in the shade</span>
+      <span>✧  slow design, deep content</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

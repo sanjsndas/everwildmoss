@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Categories · Everwild Moss Atelier</title>
+  <meta name="description" content="Explore our categories — slow gardening, moss wisdom, atelier notes & more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f6f2eb;
+      color: #1e2b2b;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    :root {
+      --moss: #3b5e3e;
+      --moss-light: #a6c0a6;
+      --moss-pale: #dce8d6;
+      --earth: #7a5d4b;
+      --lichen: #c7b5a2;
+      --cream: #f4efe8;
+      --ink: #1e2b2b;
+      --gold: #b8946b;
+    }
+
+    h1, h2, h3, h4, .logo, .nav-link, .card-title, .footer-head {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      color: var(--moss);
+      text-decoration: none;
+      display: inline-block;
+      border-bottom: 2px solid var(--moss-light);
+      padding-bottom: 0.2rem;
+    }
+
+    .logo span {
+      color: var(--earth);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(59, 94, 62, 0.15);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding: 0.2rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--moss);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-link.active {
+      color: var(--moss);
+      font-weight: 600;
+    }
+
+    /* categories hero */
+    .categories-hero {
+      padding: 3.5rem 0 1.5rem;
+      border-bottom: 1px solid var(--moss-light);
+      margin-bottom: 3rem;
+    }
+
+    .categories-hero h1 {
+      font-size: 4.2rem;
+      line-height: 1.0;
+      color: var(--moss);
+      border-left: 8px solid var(--gold);
+      padding-left: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .categories-hero p {
+      font-size: 1.2rem;
+      color: var(--earth);
+      max-width: 50ch;
+      margin-top: 1rem;
+      padding-left: 2rem;
+    }
+
+    /* grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.2rem;
+      margin: 2.5rem 0 4rem;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 48px 8px 48px 8px;
+      padding: 2.2rem 1.8rem;
+      border: 1px solid #ece7df;
+      box-shadow: 0 8px 24px -12px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+      text-decoration: none;
+      color: var(--ink);
+      display: block;
+    }
+
+    .category-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--moss-light);
+      box-shadow: 0 16px 32px -16px rgba(59, 94, 62, 0.08);
+    }
+
+    .category-card .emoji-big {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.8rem;
+      line-height: 1;
+    }
+
+    .category-card h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--moss);
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .category-card p {
+      font-size: 0.95rem;
+      color: var(--earth);
+      margin-bottom: 0.6rem;
+    }
+
+    .category-card .post-count {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--lichen);
+      border-top: 1px solid var(--moss-pale);
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .category-card .post-count span {
+      font-weight: 600;
+      color: var(--moss);
+    }
+
+    /* extra note */
+    .category-note {
+      background: var(--cream);
+      border-radius: 60px 8px 60px 8px;
+      padding: 2rem 2.8rem;
+      margin: 1rem 0 3rem;
+      border-left: 8px solid var(--gold);
+    }
+
+    .category-note p {
+      font-size: 1.1rem;
+      color: var(--earth);
+      font-style: italic;
+    }
+
+    .category-note strong {
+      color: var(--moss);
+      font-weight: 600;
+    }
+
+    /* footer */
+    .atelier-footer {
+      margin-top: 4rem;
+      border-top: 2px solid var(--moss-light);
+      padding: 3rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      background: transparent;
+    }
+
+    .footer-col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      color: var(--moss);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--earth);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px dotted transparent;
+      transition: 0.1s;
+    }
+    .footer-col a:hover { border-color: var(--gold); color: var(--ink); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--lichen);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--earth);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--moss);
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--moss);
+      cursor: default;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 900px) {
+      .atelier-footer { grid-template-columns: 1fr 1fr; }
+      .categories-hero h1 { font-size: 3.2rem; }
+    }
+
+    @media (max-width: 550px) {
+      .nav-bar { flex-direction: column; align-items: start; gap: 1rem; }
+      .atelier-footer { grid-template-columns: 1fr; }
+      .categories-hero h1 { font-size: 2.8rem; padding-left: 1rem; }
+      .categories-hero p { padding-left: 1rem; }
+      .category-grid { grid-template-columns: 1fr; }
+      .category-note { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <header class="nav-bar">
+    <a href="index.html" class="logo">Everwild <span>Moss Atelier</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="terms.html" class="nav-link">Terms Of Privacy</a></li>
+      <li><a href="privacy.html" class="nav-link">Privacy Policy</a></li>
+      <li><a href="cookies.html" class="nav-link">Cookies Policy</a></li>
+      <li><a href="categories.html" class="nav-link active">Categories</a></li>
+      <li><a href="disclamier.html" class="nav-link">Disclaimer</a></li>
+    </ul>
+  </header>
+
+  <!-- categories hero -->
+  <section class="categories-hero">
+    <h1>Categories</h1>
+    <p>Wander through our curated worlds — each category is a different path through the forest of slow gardening and deep attention.</p>
+  </section>
+
+  <!-- category grid -->
+  <div class="category-grid">
+
+    <a href="#" class="category-card">
+      <span class="emoji-big">🌿</span>
+      <h3>Moss Notes</h3>
+      <p>Field journals, species spotlights, and the quiet language of bryophytes.</p>
+      <div class="post-count"><span>18</span> articles</div>
+    </a>
+
+    <a href="#" class="category-card">
+      <span class="emoji-big">🍄</span>
+      <h3>Fungi & Friends</h3>
+      <p>Mycelial networks, lichen symbioses, and the underground community.</p>
+      <div class="post-count"><span>12</span> articles</div>
+    </a>
+
+    <a href="#" class="category-card">
+      <span class="emoji-big">🌱</span>
+      <h3>Slow Gardening</h3>
+      <p>Patience, observation, and tending without hurry — the art of slowness.</p>
+      <div class="post-count"><span>24</span> articles</div>
+    </a>
+
+    <a href="#" class="category-card">
+      <span class="emoji-big">🪴</span>
+      <h3>Atelier Chronicles</h3>
+      <p>Behind-the-scenes, studio notes, and the making of Everwild.</p>
+      <div class="post-count"><span>9</span> articles</div>
+    </a>
+
+    <a href="#" class="category-card">
+      <span class="emoji-big">📖</span>
+      <h3>Book & Leaf</h3>
+      <p>Readings, reviews, and literary passages that inspire the gardener’s mind.</p>
+      <div class="post-count"><span>14</span> articles</div>
+    </a>
+
+    <a href="#" class="category-card">
+      <span class="emoji-big">🌳</span>
+      <h3>Woodland Wisdom</h3>
+      <p>Forest lore, tree kinship, and the stories carried by bark and root.</p>
+      <div class="post-count"><span>11</span> articles</div>
+    </a>
+
+    <a href="#" class="category-card">
+      <span class="emoji-big">🧺</span>
+      <h3>Harvest & Hand</h3>
+      <p>Wildcrafting, recipes, and the gentle art of gathering with gratitude.</p>
+      <div class="post-count"><span>7</span> articles</div>
+    </a>
+
+    <a href="#" class="category-card">
+      <span class="emoji-big">✨</span>
+      <h3>Miscellany</h3>
+      <p>Wanderings, wonderings, and things that don't fit elsewhere — yet.</p>
+      <div class="post-count"><span>6</span> articles</div>
+    </a>
+
+  </div>
+
+  <!-- note -->
+  <div class="category-note">
+    <p>✧ <strong>Each category</strong> is a living collection — we add new pieces slowly, as the seasons turn. If you'd like to suggest a category, <a href="contact.html" style="color:var(--moss); font-weight:600;">let us know</a>.</p>
+  </div>
+
+  <!-- footer -->
+  <footer class="atelier-footer">
+    <div class="footer-col">
+      <h4>Everwild Moss Atelier</h4>
+      <p style="font-size:0.9rem; color:var(--earth); max-width:30ch;">A sanctuary for the thoughtful gardener. Cultivating depth over colour, and wisdom over trends.</p>
+      <div style="margin-top:1rem;"><span class="btn-ghost">→ Atelier chronicle</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Resources</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="about.html">About</a><a href="#">Authors</a><a href="#">FAQ</a><a href="#">Sitemap</a>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <a href="#">Privacy</a><a href="terms.html">Terms</a><a href="#">Cookie</a><a href="#">Disclaimer</a><a href="#">Editorial</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Everwild Moss Atelier · handcrafted in the shade</span>
+      <span>✧  slow design, deep content</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

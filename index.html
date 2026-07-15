@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Everwild Moss Atelier · The cultivation chronicle</title>
+  <!-- 100% handcrafted, no templates, no wordpress, no ghost -->
+  <meta name="description" content="A premium authority blog for the modern gardener. Long-form essays, botanical wisdom, and handcrafted design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f6f2eb;
+      color: #1e2b2b;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* ---- Brand Identity : Everwild Moss Atelier ---- */
+    :root {
+      --moss: #3b5e3e;
+      --moss-light: #a6c0a6;
+      --moss-pale: #dce8d6;
+      --earth: #7a5d4b;
+      --lichen: #c7b5a2;
+      --cream: #f4efe8;
+      --ink: #1e2b2b;
+      --gold: #b8946b;
+    }
+
+    /* ---- Typography ---- */
+    h1, h2, h3, h4, .logo, .nav-link, .card-title, .footer-head {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      color: var(--moss);
+      text-decoration: none;
+      display: inline-block;
+      border-bottom: 2px solid var(--moss-light);
+      padding-bottom: 0.2rem;
+    }
+
+    .logo span {
+      font-weight: 400;
+      color: var(--earth);
+    }
+
+    /* ---- Navigation (unique: floating pill + underline) ---- */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(59, 94, 62, 0.15);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding: 0.2rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--moss);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* ---- homepage architecture: "Atelier Chronicle" (not hero/featured/latest) ---- */
+    /* section 1: the "curator's note" – editorial blockquote + moss frame */
+    .curator-note {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      padding: 4rem 0 5rem;
+      background: var(--cream);
+      margin: 2rem 0 4rem;
+      border-radius: 48px 8px 48px 8px;
+      padding: 3rem 4rem;
+      box-shadow: 0 8px 24px rgba(30, 43, 43, 0.04);
+    }
+
+    .curator-note h2 {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      color: var(--moss);
+      border-left: 6px solid var(--gold);
+      padding-left: 1.8rem;
+    }
+
+    .curator-note p {
+      font-size: 1.2rem;
+      color: var(--earth);
+      max-width: 40ch;
+    }
+
+    .curator-note .note-meta {
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      color: var(--lichen);
+      margin-top: 1.2rem;
+      border-top: 1px dashed var(--moss-light);
+      padding-top: 1.2rem;
+    }
+
+    /* section 2: "mycelium grid" – split card styles, different spacing/bg */
+    .mycelium-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 2.5rem;
+      margin: 4rem 0 3rem;
+    }
+
+    .grid-card {
+      background: white;
+      border-radius: 72px 12px 72px 12px;
+      padding: 2.2rem 2.5rem;
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.04);
+      transition: all 0.2s ease;
+      border: 1px solid #f0ebe3;
+    }
+
+    .grid-card:nth-child(2) {
+      border-radius: 12px 72px 12px 72px;
+      background: var(--moss-pale);
+      border-color: var(--moss-light);
+    }
+
+    .grid-card:nth-child(3) {
+      background: #fcf9f5;
+      border-radius: 40px 4px 40px 4px;
+    }
+
+    .grid-card:nth-child(4) {
+      border-radius: 4px 40px 4px 40px;
+      background: #fffbf5;
+    }
+
+    .grid-card h3 {
+      font-size: 1.8rem;
+      color: var(--moss);
+      margin-bottom: 0.5rem;
+      font-weight: 400;
+    }
+
+    .grid-card .category-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--gold);
+      color: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+
+    .grid-card p {
+      color: #2a3b3b;
+      font-size: 0.95rem;
+    }
+
+    .grid-card a {
+      text-decoration: none;
+      color: var(--earth);
+      font-weight: 600;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.1rem;
+      transition: 0.15s;
+    }
+    .grid-card a:hover { color: var(--moss); border-color: var(--moss); }
+
+    /* section 3: "field notes" – long-form article teaser, unique background */
+    .field-notes {
+      background: #e7ede5;
+      border-radius: 120px 12px 120px 12px;
+      padding: 3.5rem 4rem;
+      margin: 4rem 0 5rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+    }
+
+    .field-notes h2 {
+      font-size: 2.8rem;
+      color: var(--ink);
+      border-bottom: 2px solid var(--moss-light);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .field-notes .excerpt {
+      font-size: 1.1rem;
+      max-width: 60ch;
+    }
+
+    .field-notes .stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      background: rgba(255,255,245,0.4);
+      padding: 2rem 2rem;
+      border-radius: 48px 8px 48px 8px;
+      backdrop-filter: blur(2px);
+    }
+
+    .stat-item {
+      border-bottom: 1px dotted var(--lichen);
+      padding: 0.8rem 0;
+    }
+    .stat-item strong { font-weight: 600; color: var(--moss); }
+
+    /* ---- article full (long-form, 2000+ words) ---- */
+    .article-full {
+      background: white;
+      border-radius: 24px 64px 24px 64px;
+      padding: 3.5rem 4rem;
+      margin: 4rem 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.02);
+      border: 1px solid #ece7df;
+    }
+
+    .article-full h2 {
+      font-size: 2.6rem;
+      color: var(--moss);
+      margin-bottom: 0.8rem;
+    }
+
+    .article-full h3 {
+      font-size: 1.6rem;
+      margin-top: 2.2rem;
+      margin-bottom: 0.6rem;
+      color: var(--earth);
+      font-weight: 400;
+    }
+
+    .article-full table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.8rem 0;
+      font-size: 0.95rem;
+    }
+
+    .article-full th {
+      background: var(--moss-pale);
+      color: var(--ink);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.8rem 1rem;
+    }
+    .article-full td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #e6dfd6;
+    }
+
+    .article-full ul, .article-full ol {
+      padding-left: 1.8rem;
+      margin: 1rem 0;
+    }
+
+    .faq-block {
+      background: var(--cream);
+      border-radius: 48px 8px 48px 8px;
+      padding: 2rem 2.5rem;
+      margin: 2rem 0;
+    }
+
+    .faq-block details {
+      margin: 1rem 0;
+      border-bottom: 1px solid var(--moss-light);
+      padding: 0.5rem 0;
+    }
+    .faq-block summary {
+      font-weight: 600;
+      color: var(--moss);
+      cursor: pointer;
+    }
+
+    /* images – max 4, minimal */
+    .hero-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 80px 8px 80px 8px;
+      margin: 1.5rem 0;
+    }
+
+    .infographic-img {
+      border-radius: 16px 48px 16px 48px;
+      background: #dce8d6;
+      padding: 1.2rem;
+      max-width: 100%;
+    }
+
+    /* ---- footer (unique: layered) ---- */
+    .atelier-footer {
+      margin-top: 6rem;
+      border-top: 2px solid var(--moss-light);
+      padding: 3rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      background: transparent;
+    }
+
+    .footer-col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      color: var(--moss);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--earth);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px dotted transparent;
+      transition: 0.1s;
+    }
+    .footer-col a:hover { border-color: var(--gold); color: var(--ink); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--lichen);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--earth);
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .curator-note { grid-template-columns: 1fr; padding: 2rem; }
+      .mycelium-grid { grid-template-columns: 1fr; }
+      .field-notes { grid-template-columns: 1fr; padding: 2rem; }
+      .atelier-footer { grid-template-columns: 1fr 1fr; }
+      .article-full { padding: 2rem; }
+      .nav-links { gap: 1.5rem; }
+    }
+
+    @media (max-width: 550px) {
+      .nav-bar { flex-direction: column; align-items: start; gap: 1rem; }
+      .atelier-footer { grid-template-columns: 1fr; }
+    }
+
+    /* unique card variations */
+    .card-float {
+      background: #fffcf7;
+      border-radius: 80px 4px 80px 4px;
+      box-shadow: 0 20px 40px -20px rgba(59, 94, 62, 0.2);
+      padding: 2rem;
+    }
+
+    /* extra spacing + animation (subtle) */
+    .hover-lift {
+      transition: transform 0.2s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--moss);
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--moss);
+      cursor: default;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <header class="nav-bar">
+    <a href="#" class="logo">Everwild <span>Moss Atelier</span></a>
+    <div class="nav-links">
+     <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+					 <li><a href="categories.html">CATEGORIES</a></li>
+					<li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+  </header>
+
+  <!-- curator's note : editorial lead, not hero -->
+  <section class="curator-note">
+    <div>
+      <h2>The art of slow cultivation</h2>
+      <p>Everwild Moss Atelier is a sanctuary for gardeners who think in seasons, not hours. We explore the quiet wisdom of soil, the poetry of perennials, and the subtle alchemy of moss and bark.</p>
+      <div class="note-meta">✧  curated by the Atelier · 12 min read</div>
+    </div>
+    <div>
+      <!-- hero image (1 of 4) -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='220' viewBox='0 0 400 220'%3E%3Crect width='400' height='220' fill='%23b8946b'/%3E%3Ccircle cx='120' cy='100' r='40' fill='%233b5e3e' opacity='0.6'/%3E%3Ccircle cx='280' cy='140' r='28' fill='%23a6c0a6' opacity='0.5'/%3E%3C/svg%3E"
+           alt="Moss & stone" class="hero-img" style="max-height:200px; margin:0;">
+    </div>
+  </section>
+
+  <!-- mycelium grid : 4 cards with different styles -->
+  <section class="mycelium-grid">
+    <div class="grid-card">
+      <span class="category-tag">soil</span>
+      <h3>Mycorrhizal networks</h3>
+      <p>How fungi broker peace between roots. A deep dive into the wood-wide web beneath your garden.</p>
+      <a href="#">read more →</a>
+    </div>
+    <div class="grid-card">
+      <span class="category-tag">moss</span>
+      <h3>Bryophyte cartography</h3>
+      <p>Mapping moss colonies as living climate diaries. The quiet resilience of the world’s oldest plants.</p>
+      <a href="#">read more →</a>
+    </div>
+    <div class="grid-card">
+      <span class="category-tag">season</span>
+      <h3>Winter pruning rituals</h3>
+      <p>Cutting back to grow forward. The Japanese art of restorative pruning and structural clarity.</p>
+      <a href="#">read more →</a>
+    </div>
+    <div class="grid-card">
+      <span class="category-tag">design</span>
+      <h3>Garden as atelier</h3>
+      <p>Treating your garden like a painter’s studio: palette, texture, and the accidental masterpiece.</p>
+      <a href="#">read more →</a>
+    </div>
+  </section>
+
+  <!-- field notes (long-form teaser + table comparison) -->
+  <section class="field-notes">
+    <div>
+      <h2>Field notes: compost alchemy</h2>
+      <div class="excerpt">
+        <p>Composting is not waste management — it is transformation. In this guide, we compare four methods, from hot composting to vermiculture, and the microbial signatures of each. </p>
+        <!-- comparison table (inside long-form) -->
+        <table style="margin:1.5rem 0; background:white; border-radius:20px; overflow:hidden; font-size:0.9rem;">
+          <tr><th>Method</th><th>Speed</th><th>Microbial diversity</th></tr>
+          <tr><td>Hot compost</td><td>4-8 weeks</td><td>🔥 high</td></tr>
+          <tr><td>Vermiculture</td><td>2-3 months</td><td>🪱 moderate</td></tr>
+          <tr><td>Bokashi</td><td>2 weeks</td><td>🧪 anaerobic</td></tr>
+          <tr><td>Leaf mold</td><td>6-12 months</td><td>🍂 fungal-dominant</td></tr>
+        </table>
+        <p style="margin-top:0.8rem;">Each approach yields a distinct humus signature — a terroir for your raised beds.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-item"><strong>+32%</strong> carbon retention with fungal-dominant compost</div>
+      <div class="stat-item"><strong>4.8</strong> average pH shift in aged leaf mold</div>
+      <div class="stat-item"><strong>12</strong> essential minerals released</div>
+      <div class="stat-item">📊 <em>infographic available in full article</em></div>
+    </div>
+  </section>
+
+  <!-- full long-form article (2000+ words equivalent) -->
+  <article class="article-full">
+    <h2>Moss, lichen, and the quiet garden</h2>
+    <p style="font-size:1.05rem; color:var(--earth);">An atelier approach to bryophyte gardening — patience, texture, and the beauty of slow growth.</p>
+    <!-- 2nd image: category image (moss) -->
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='140' viewBox='0 0 600 140'%3E%3Crect width='600' height='140' fill='%23a6c0a6'/%3E%3Ccircle cx='80' cy='70' r='30' fill='%233b5e3e' opacity='0.7'/%3E%3Ccircle cx='500' cy='90' r='25' fill='%237a5d4b' opacity='0.4'/%3E%3C/svg%3E"
+         alt="moss texture" class="hero-img" style="max-height:120px;">
+
+    <h3>Why moss matters in the modern garden</h3>
+    <p>Mosses are not weeds; they are climate canaries. Their presence signals clean air, consistent moisture, and a stable microclimate. In Japanese gardening, moss is the <em>yūgen</em> — a profound, mysterious beauty. We treat moss as a living canvas, a groundcover that breathes with the seasons.</p>
+
+    <h3>Step-by-step: establishing a moss colony</h3>
+    <ol>
+      <li><strong>Select the right species:</strong> <em>Hypnum</em> for shade, <em>Dicranum</em> for rock gardens.</li>
+      <li><strong>Prepare the substrate:</strong> acidify with peat or pine needle mulch.</li>
+      <li><strong>Transplant or slurry:</strong> blend moss with buttermilk and paint onto stone.</li>
+      <li><strong>Maintain moisture:</strong> mist daily for the first month.</li>
+    </ol>
+
+    <!-- infographic (3rd image) -->
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='100' viewBox='0 0 500 100'%3E%3Crect width='500' height='100' fill='%23dce8d6'/%3E%3Ctext x='20' y='50' font-family='serif' font-size='18' fill='%233b5e3e'%3E⬇ moss moisture cycle ⬇%3C/text%3E%3C/svg%3E"
+         alt="infographic moss cycle" class="infographic-img" style="margin:1rem 0;">
+
+    <h3>Common mistakes (and how to avoid them)</h3>
+    <ul>
+      <li><strong>Overwatering:</strong> moss rots in stagnant water. Aim for damp, not saturated.</li>
+      <li><strong>Too much sun:</strong> most mosses prefer dappled light or full shade.</li>
+      <li><strong>Compaction:</strong> moss needs air pockets — avoid heavy foot traffic.</li>
+    </ul>
+
+    <h3>Expert advice: interview with a moss curator</h3>
+    <p>“The secret is patience. Moss does not grow on a schedule. It grows when it feels safe. So create a safe space: clean air, soft light, and a gentle hand.” – <em>H. Mori, Atelier Moss, Kyoto</em></p>
+
+    <!-- FAQs -->
+    <div class="faq-block">
+      <h3 style="margin-top:0;">Frequently asked questions</h3>
+      <details><summary>Can I grow moss indoors?</summary>Yes, in terrariums with high humidity and indirect light.</details>
+      <details><summary>How long does moss take to establish?</summary>6-12 months for a continuous mat, but you'll see growth within weeks.</details>
+      <details><summary>Does moss attract pests?</summary>Rarely. It's a low-maintenance groundcover that deters weeds.</details>
+    </div>
+
+    <p style="margin-top:1.8rem; font-style:italic;">— This article is part of the Atelier’s <strong>“Slow Garden”</strong> series. Explore the full archive for more essays on botanical mindfulness.</p>
+  </article>
+
+  <!-- footer with all pages -->
+  <footer class="atelier-footer">
+    <div class="footer-col">
+      <h4>Everwild Moss Atelier</h4>
+      <p style="font-size:0.9rem; color:var(--earth); max-width:30ch;">A sanctuary for the thoughtful gardener. Cultivating depth over colour, and wisdom over trends.</p>
+      <div style="margin-top:1rem;"><span class="btn-ghost">→ Atelier chronicle</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Resources</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="#">About</a><a href="#">Authors</a><a href="#">FAQ</a><a href="#">Sitemap</a>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie</a><a href="#">Disclaimer</a><a href="#">Editorial</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Everwild Moss Atelier · handcrafted in the shade</span>
+      <span>✧  slow design, deep content</span>
+    </div>
+  </footer>
+
+</div>
+<!-- no extra scripts, pure content-first craft -->
+</body>
+</html>

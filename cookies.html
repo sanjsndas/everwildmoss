@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cookies · Everwild Moss Atelier</title>
+  <!-- 100% handcrafted, no templates, no wordpress, no ghost -->
+  <meta name="description" content="Our cookie policy: transparent, essential, and respectful. Everwild Moss Atelier.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f6f2eb;
+      color: #1e2b2b;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    :root {
+      --moss: #3b5e3e;
+      --moss-light: #a6c0a6;
+      --moss-pale: #dce8d6;
+      --earth: #7a5d4b;
+      --lichen: #c7b5a2;
+      --cream: #f4efe8;
+      --ink: #1e2b2b;
+      --gold: #b8946b;
+    }
+
+    h1, h2, h3, h4, .logo, .nav-link, .card-title, .footer-head {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .logo {
+      font-size: 2.4rem;
+      color: var(--moss);
+      text-decoration: none;
+      display: inline-block;
+      border-bottom: 2px solid var(--moss-light);
+      padding-bottom: 0.2rem;
+    }
+
+    .logo span {
+      font-weight: 400;
+      color: var(--earth);
+    }
+
+    /* Navigation */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0 1.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(59, 94, 62, 0.15);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      position: relative;
+      padding: 0.2rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--moss);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* COOKIES PAGE SPECIFIC */
+    .cookies-hero {
+      padding: 3rem 0 1.5rem;
+    }
+
+    .cookies-hero h1 {
+      font-size: 3.8rem;
+      color: var(--moss);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      border-left: 6px solid var(--gold);
+      padding-left: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .cookies-hero .sub {
+      font-size: 1.2rem;
+      color: var(--earth);
+      max-width: 70ch;
+      margin-left: 2rem;
+      font-style: italic;
+    }
+
+    .cookies-card {
+      background: white;
+      border-radius: 32px 8px 32px 8px;
+      padding: 2.8rem 3.2rem;
+      margin: 2rem 0 4rem;
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.04);
+      border: 1px solid #ece7df;
+    }
+
+    .cookies-card h2 {
+      font-size: 2rem;
+      color: var(--moss);
+      margin-top: 2.2rem;
+      margin-bottom: 0.8rem;
+      font-weight: 400;
+      border-bottom: 2px solid var(--moss-pale);
+      padding-bottom: 0.3rem;
+    }
+
+    .cookies-card h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .cookies-card p {
+      margin: 1rem 0;
+      color: var(--ink);
+      font-size: 1rem;
+      max-width: 80ch;
+    }
+
+    .cookies-card ul {
+      margin: 1rem 0 1.5rem 1.8rem;
+      list-style: disc;
+      color: var(--ink);
+    }
+
+    .cookies-card ul li {
+      margin: 0.4rem 0;
+    }
+
+    .cookies-card .highlight {
+      background: var(--cream);
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 400;
+      color: var(--earth);
+      display: inline-block;
+    }
+
+    .cookies-card .signature {
+      margin-top: 2.5rem;
+      padding-top: 1.8rem;
+      border-top: 2px solid var(--moss-light);
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.6rem;
+      color: var(--moss);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--moss);
+      padding: 0.4rem 1.8rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--moss);
+      cursor: default;
+      letter-spacing: 0.02em;
+    }
+
+    .cookie-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--cream);
+      border-radius: 60px;
+      padding: 0.4rem 1.6rem 0.4rem 1.2rem;
+      border: 1px solid var(--moss-light);
+      margin-top: 0.5rem;
+    }
+
+    .cookie-badge span {
+      font-size: 1.4rem;
+    }
+
+    /* footer (same as main) */
+    .atelier-footer {
+      margin-top: 2rem;
+      border-top: 2px solid var(--moss-light);
+      padding: 3rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      background: transparent;
+    }
+
+    .footer-col h4 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.2rem;
+      color: var(--moss);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: var(--earth);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px dotted transparent;
+      transition: 0.1s;
+    }
+    .footer-col a:hover { border-color: var(--gold); color: var(--ink); }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--lichen);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--earth);
+    }
+
+    @media (max-width: 800px) {
+      .cookies-card { padding: 2rem 1.8rem; }
+      .atelier-footer { grid-template-columns: 1fr 1fr; }
+      .cookies-hero h1 { font-size: 2.8rem; }
+      .cookies-hero .sub { margin-left: 0; }
+    }
+
+    @media (max-width: 550px) {
+      .nav-bar { flex-direction: column; align-items: start; gap: 1rem; }
+      .atelier-footer { grid-template-columns: 1fr; }
+      .cookies-card { padding: 1.5rem; }
+      .cookies-hero h1 { font-size: 2.4rem; padding-left: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (same as main) -->
+  <header class="nav-bar">
+    <a href="#" class="logo">Everwild <span>Moss Atelier</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+      <li><a href="terms.html" class="nav-link">Terms</a></li>
+      <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+      <li><a href="cookies.html" class="nav-link" style="border-bottom: 2px solid var(--gold);">Cookies</a></li>
+      <li><a href="categories.html" class="nav-link">Categories</a></li>
+      <li><a href="disclamier.html" class="nav-link">Disclaimer</a></li>
+    </ul>
+  </header>
+
+  <!-- cookies hero -->
+  <section class="cookies-hero">
+    <h1>Cookies · a simple<br>crumb of respect</h1>
+    <div class="sub">We use only essential cookies — no tracking, no profiling, just the quiet ingredients that make the site work.</div>
+  </section>
+
+  <!-- cookies content (long-form, transparent) -->
+  <div class="cookies-card">
+    <h2>1. What is a cookie?</h2>
+    <p>A cookie is a small text file that a website stores on your device. It helps the site remember your preferences and improve your experience. Think of it as a tiny bookmark that your browser holds for us — nothing more, nothing invasive.</p>
+
+    <h2>2. Our cookie philosophy</h2>
+    <p>At Everwild Moss Atelier, we follow a <span class="highlight">“less is more”</span> approach. We only use cookies that are strictly necessary for the functionality of our website. We never use third‑party advertising cookies, social trackers, or persistent analytics that follow you across the web.</p>
+    <div class="cookie-badge">
+      <span>🌿</span> <strong>Essential only</strong> · no tracking · no selling
+    </div>
+
+    <h2>3. Types of cookies we use</h2>
+    <ul>
+      <li><strong>Essential cookies</strong> — these are required for the site to operate correctly. They include session cookies that remember your preferences (e.g., language or region) and security cookies that protect against fraud.</li>
+      <li><strong>Functional cookies</strong> — we may store a cookie to remember if you have dismissed a notice or to keep you logged in (if we ever introduce member features). These are always optional and you can disable them.</li>
+      <li><strong>Analytics (anonymized)</strong> — we use a privacy‑first analytics tool that does not use persistent cookies. It collects aggregated data only, and we cannot identify individual visitors.</li>
+    </ul>
+    <p>We <strong>do not</strong> use marketing cookies, cross‑site tracking, or any form of behavioural profiling.</p>
+
+    <h2>4. Managing your cookies</h2>
+    <p>You are in full control. Most browsers allow you to block or delete cookies through their settings. Below are links to the most common browsers:</p>
+    <ul style="list-style: none; margin-left: 0; padding-left: 0;">
+      <li style="margin: 0.3rem 0;">→ <a href="#" style="color: var(--moss); text-decoration: underline dotted; text-underline-offset: 4px;">Google Chrome</a></li>
+      <li style="margin: 0.3rem 0;">→ <a href="#" style="color: var(--moss); text-decoration: underline dotted; text-underline-offset: 4px;">Mozilla Firefox</a></li>
+      <li style="margin: 0.3rem 0;">→ <a href="#" style="color: var(--moss); text-decoration: underline dotted; text-underline-offset: 4px;">Apple Safari</a></li>
+      <li style="margin: 0.3rem 0;">→ <a href="#" style="color: var(--moss); text-decoration: underline dotted; text-underline-offset: 4px;">Microsoft Edge</a></li>
+    </ul>
+    <p>If you disable cookies, our site will still function — you may just lose some convenience, like remembering your last visited category. We respect your choice entirely.</p>
+
+    <h2>5. Third‑party cookies</h2>
+    <p>We do not embed third‑party content that sets cookies (such as YouTube videos, social media feeds, or advertising scripts). Any external links you follow will have their own policies, which we encourage you to review.</p>
+
+    <h2>6. Consent and updates</h2>
+    <p>When you first visit our site, we show a small banner that asks for your consent to use essential cookies. By continuing to use the site, you agree to this minimal use. We never store your consent or refusal — it’s a simple, one‑time interaction.</p>
+    <p>This policy was last updated in April 2026. If we ever change our practices, we will update this page and notify you clearly.</p>
+
+    <h2>7. More questions?</h2>
+    <p>If you have any questions about cookies or privacy, please reach out to us at <span style="color: var(--moss); font-weight: 400;">cookies@everwildmoss.com</span>. We will gladly explain every crumb.</p>
+
+    <div class="signature">—  with transparency, from the Atelier</div>
+    <div style="margin-top: 1.5rem;"><span class="btn-ghost">✧  last reviewed: April 2026</span></div>
+  </div>
+
+  <!-- footer (same as main, with all links) -->
+  <footer class="atelier-footer">
+    <div class="footer-col">
+      <h4>Everwild Moss Atelier</h4>
+      <p style="font-size:0.9rem; color:var(--earth); max-width:30ch;">A sanctuary for the thoughtful gardener. Cultivating depth over colour, and wisdom over trends.</p>
+      <div style="margin-top:1rem;"><span class="btn-ghost">→ Atelier chronicle</span></div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a><a href="#">Categories</a><a href="#">Archive</a><a href="#">Resources</a>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <a href="#">About</a><a href="#">Authors</a><a href="#">FAQ</a><a href="#">Sitemap</a>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookie</a><a href="#">Disclaimer</a><a href="#">Editorial</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Everwild Moss Atelier · handcrafted in the shade</span>
+      <span>✧  slow design, deep content</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
